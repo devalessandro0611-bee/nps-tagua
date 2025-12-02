@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Formulário NPS</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+    }
+
+    /* Topo verde com a logo */
+    .header {
+        background: #1c9c36;
+        padding: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .header img {
+        height: 70px;
+        object-fit: contain;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 700px;
+        margin: 20px auto;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 22px;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+        font-size: 15px;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    textarea {
+        height: 110px;
+        resize: none;
+    }
+
+    /* Escala NPS */
+    .nps-container {
+        margin-top: 10px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        display: grid;
+        grid-template-columns: repeat(11, 1fr);
+        text-align: center;
+    }
+
+    .nps-item {
+        padding: 10px 0;
+        cursor: pointer;
+        border-right: 1px solid #bbb;
+        font-size: 14px;
+        user-select: none;
+    }
+
+    .nps-item:last-child {
+        border-right: none;
+    }
+
+    .nps-item:hover {
+        background: #e6ffe6;
+    }
+
+    .selected {
+        background: #1c9c36 !important;
+        color: white;
+        font-weight: bold;
+    }
+
+    .nps-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    /* Botão enviar */
+    button {
+        margin-top: 20px;
+        background: #1c9c36;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #157a2a;
+    }
+
+    /* Caixa dropdown customizada */
+    .dropdown {
+        margin-top: 25px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+    }
+
+    .dropdown-header {
+        padding: 12px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dropdown-header:hover {
+        background: #eaeaea;
+    }
+
+    .arrow {
+        transition: 0.3s;
+        font-size: 18px;
+    }
+
+    .arrow.rotate {
+        transform: rotate(180deg);
+    }
+
+    .dropdown-content {
+        display: none;
+        padding: 10px;
+        background: #fff;
+        border-top: 1px solid #bbb;
+    }
+
+    .dropdown-content p {
+        margin: 8px 0;
+        padding: 6px;
+        border-bottom: 1px solid #eee;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <img src="data:image/webp;base64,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">
+</div>
+
+<div class="container">
+
+    <h2>Unidade Taguatinga</h2>
+
+    <label>Código do Cliente *</label>
+    <input type="text" placeholder="Sua resposta">
+
+    <label style="margin-top:25px;">
+        Em uma escala de 0 a 10, o quanto você recomendaria nossa empresa/produto/serviço
+        para um amigo ou colega? *
+    </label>
+
+    <div class="nps-labels">
+        <span>Nada provável</span>
+        <span>Extremamente provável</span>
+    </div>
+
+    <div class="nps-container">
+        <div class="nps-item">0</div>
+        <div class="nps-item">1</div>
+        <div class="nps-item">2</div>
+        <div class="nps-item">3</div>
+        <div class="nps-item">4</div>
+        <div class="nps-item">5</div>
+        <div class="nps-item">6</div>
+        <div class="nps-item">7</div>
+        <div class="nps-item">8</div>
+        <div class="nps-item">9</div>
+        <div class="nps-item">10</div>
+    </div>
+
+    <label>Compartilhe conosco os motivos da sua avaliação.</label>
+    <textarea></textarea>
+
+    <!-- Dropdown com colaboradores -->
+    <div class="dropdown">
+        <div class="dropdown-header" onclick="toggleDrop()">
+            Colaborador responsável por este NPS
+            <span class="arrow">▼</span>
+        </div>
+        <div class="dropdown-content">
+            <p>Rafael Pires</p>
+            <p>Alessandro Vieira</p>
+            <p>Gleidisson marques</p>
+            <p>Richard Oliveira</p>
+            <p>Thiago Itacarambi</p>
+            <p>Welesson Oliveira</p>
+        </div>
+    </div>
+
+    <button>Enviar</button>
+
+</div>
+
+<script>
+    // Seleção da escala NPS
+    const items = document.querySelectorAll(".nps-item");
+
+    items.forEach(item => {
+        item.addEventListener("click", () => {
+            items.forEach(i => i.classList.remove("selected"));
+            item.classList.add("selected");
+        });
+    });
+
+    // Dropdown de colaboradores
+    function toggleDrop() {
+        const content = document.querySelector(".dropdown-content");
+        const arrow = document.querySelector(".arrow");
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            arrow.classList.remove("rotate");
+        } else {
+            content.style.display = "block";
+            arrow.classList.add("rotate");
+        }
+    }
+</script>
+
+</body>
+</html>
